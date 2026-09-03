@@ -4,7 +4,7 @@ Real-time 3D configurator for a (fictional) pair of over-ear headphones. Pick co
 
 [![CI](https://github.com/malzinger/nimbus-configurator/actions/workflows/ci.yml/badge.svg)](https://github.com/malzinger/nimbus-configurator/actions/workflows/ci.yml)
 
-**Live demo:** _coming soon_ · **Stack:** React 19, TypeScript, react-three-fiber, three.js, Zustand, Zod, Vite 8, Vitest
+**Live demo:** https://malzinger.github.io/nimbus-configurator/ · **Stack:** React 19, TypeScript, react-three-fiber, three.js, Zustand, Zod, Vite 8, Vitest
 
 ![Nimbus One configurator: midnight anodised shell, tan nappa cushions, gold accents](docs/hero.png)
 
@@ -69,7 +69,7 @@ npm run dev
 | `npm run lint` / `npm run format:check` | ESLint with React Compiler rules, Prettier                               |
 | `npm run screenshot`                    | Renders the README images with a local Edge or Chrome via puppeteer-core |
 
-CI runs lint, format check, typecheck, tests and build on every push (`.github/workflows/ci.yml`). Deployment is a static `dist/` folder; `netlify.toml` is included.
+CI runs lint, format check, typecheck, tests and build on every push and pull request (`.github/workflows/ci.yml`); on `main` the same workflow deploys `dist/` to GitHub Pages. The build assumes the `/nimbus-configurator/` base path; set `BASE_PATH=/` for a custom domain or another host.
 
 ## AR notes
 

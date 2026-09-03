@@ -1,7 +1,14 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+/**
+ * Production builds are served from GitHub Pages under the repository path.
+ * Set BASE_PATH=/ when deploying to a custom domain or another host.
+ */
+const productionBase = process.env.BASE_PATH ?? '/nimbus-configurator/'
+
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? productionBase : '/',
   plugins: [react()],
   build: {
     target: 'es2022',
@@ -27,4 +34,4 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
   },
-})
+}))
