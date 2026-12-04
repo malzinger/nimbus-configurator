@@ -7,7 +7,8 @@
   --surface-2: #f7f5f1;
   --ink: #17171a;
   --ink-2: #62626b;
-  --ink-3: #9a9aa3;
+  /* small secondary text: 5.0:1 on --surface, 4.5:1 on --bg (WCAG AA) */
+  --ink-3: #6e6e78;
   --line: #e6e2db;
   --line-strong: #cfcac1;
   --focus: #2563eb;
@@ -87,7 +88,8 @@ button {
   bottom: 16px;
   margin: 0;
   font-size: 12px;
-  color: var(--ink-3);
+  /* sits on the dark end of the stage gradient, where --ink-3 falls below 4.5:1 */
+  color: var(--ink-2);
   pointer-events: none;
 }
 
