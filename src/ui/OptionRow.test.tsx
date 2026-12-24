@@ -4,19 +4,21 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { SHELL_COLORS } from '../config/catalog'
 import { useConfigStore } from '../store/useConfigStore'
-import { SwatchGroup } from './SwatchGroup'
+import { OptionRow } from './OptionRow'
 
-describe('<SwatchGroup />', () => {
+describe('<OptionRow />', () => {
   beforeEach(() => useConfigStore.setState({ lang: 'en' }))
 
   it('is a labelled radio group with the current value checked', () => {
     render(
-      <SwatchGroup
+      <OptionRow
         id="shell"
         title="Shell"
         options={SHELL_COLORS}
         value="sage"
         onChange={() => {}}
+        sampleKey={(option) => option.id}
+        fallback={(option) => option.hex}
       />,
     )
     expect(screen.getByRole('radiogroup', { name: 'Shell' })).toBeInTheDocument()
@@ -28,12 +30,14 @@ describe('<SwatchGroup />', () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
     render(
-      <SwatchGroup
+      <OptionRow
         id="shell"
         title="Shell"
         options={SHELL_COLORS}
         value="graphite"
         onChange={onChange}
+        sampleKey={(option) => option.id}
+        fallback={(option) => option.hex}
       />,
     )
 

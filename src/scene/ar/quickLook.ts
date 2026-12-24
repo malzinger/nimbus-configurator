@@ -1,13 +1,14 @@
 import type { Object3D } from 'three'
+import type { LayerRefs } from '../layers'
+import { createArModel } from './arModel'
 
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 /** Exports the product as USDZ for iOS AR Quick Look. Loaded lazily; only iOS pays for it. */
-export async function exportUsdz(object: Object3D): Promise<Blob> {
+export async function exportUsdz(product: Object3D, layers: LayerRefs | null): Promise<Blob> {
   const { USDZExporter } = await import('three/examples/jsm/exporters/USDZExporter.js')
   const exporter = new USDZExporter()
-  object.updateMatrixWorld(true)
-  const data = await exporter.parseAsync(object)
+  const data = await exporter.parseAsync(createArModel(product, layers))
   return new Blob([new Uint8Array(data)], { type: 'model/vnd.usdz+zip' })
 }
 

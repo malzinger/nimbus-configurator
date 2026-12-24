@@ -26,13 +26,13 @@ export function ArOverlay() {
         {placed && (
           <button
             type="button"
-            className="btn"
+            className="button button--quiet"
             onClick={() => useArStore.getState().setPlaced(false)}
           >
             {t('ar.move')}
           </button>
         )}
-        <button type="button" className="btn btn--primary" onClick={() => void session?.end()}>
+        <button type="button" className="button button--solid" onClick={() => void session?.end()}>
           {t('ar.exit')}
         </button>
       </div>

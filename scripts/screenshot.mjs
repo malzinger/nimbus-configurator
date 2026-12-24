@@ -45,6 +45,13 @@ const shots = [
     height: 1000,
   },
   {
+    name: 'inside',
+    query: '?shell=graphite&finish=matte&pad=protein&padColor=black&accent=steel',
+    width: 1600,
+    height: 1000,
+    click: '.dock__tools button',
+  },
+  {
     name: 'mobile',
     query: '?shell=silver&finish=anodized&pad=protein&padColor=charcoal&accent=steel',
     width: 430,
@@ -53,10 +60,12 @@ const shots = [
   },
 ]
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 const browser = await puppeteer.launch({
   executablePath,
   headless: true,
-  args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'],
+  args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle', '--lang=en'],
 })
 
 await mkdir('docs', { recursive: true })
@@ -70,9 +79,15 @@ try {
       isMobile: Boolean(shot.mobile),
       hasTouch: Boolean(shot.mobile),
     })
-    await page.goto(`${base}/${shot.query}`, { waitUntil: 'networkidle0' })
-    // intro camera move + contact shadow accumulation
-    await new Promise((resolve) => setTimeout(resolve, 4000))
+    await page.goto(`${base}/${shot.query}&lang=en`, { waitUntil: 'networkidle0' })
+    await page.waitForSelector('.stage__canvas[data-ready]', { timeout: 60_000 })
+    // opening camera move, material samples
+    await wait(4000)
+    if (shot.click) {
+      await page.click(shot.click)
+      await page.mouse.move(0, 0)
+      await wait(3000)
+    }
     const file = `docs/${shot.name}.png`
     await page.screenshot({ path: file })
     console.log(`saved ${file}`)

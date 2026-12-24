@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type { Camera, Group, Scene, WebGLRenderer } from 'three'
+import type { LayerRefs } from './layers'
 
 interface SceneRefs {
   readonly gl: WebGLRenderer | null
@@ -7,6 +8,8 @@ interface SceneRefs {
   readonly camera: Camera | null
   /** Root of the product model; moved around in AR, exported for Quick Look. */
   readonly product: Group | null
+  /** Layers of the right ear cup, used to place the captions of the exploded view. */
+  readonly layers: LayerRefs | null
 }
 
 interface SceneStore extends SceneRefs {
@@ -19,5 +22,6 @@ export const useSceneStore = create<SceneStore>()((set) => ({
   scene: null,
   camera: null,
   product: null,
+  layers: null,
   register: (refs) => set(refs),
 }))

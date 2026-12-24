@@ -41,7 +41,7 @@ export const FINISHES = [
   {
     id: 'anodized',
     label: { en: 'Anodised', de: 'Eloxiert' },
-    description: { en: 'Brushed aluminium', de: 'Gebürstetes Aluminium' },
+    description: { en: 'Bead-blasted aluminium', de: 'Gestrahltes Aluminium' },
     price: 40,
   },
   {

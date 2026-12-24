@@ -4,7 +4,10 @@ import { useConfigStore } from './useConfigStore'
 
 const LANG_KEY = 'nimbus.lang'
 
+/** `?lang=de` lets an embedding page pass on its own language. */
 export function detectLang(): Lang {
+  const requested = new URLSearchParams(window.location.search).get('lang')
+  if (requested === 'de' || requested === 'en') return requested
   try {
     const stored = window.localStorage.getItem(LANG_KEY)
     if (stored === 'de' || stored === 'en') return stored
@@ -22,6 +25,12 @@ function persistLang(lang: Lang): void {
   }
 }
 
+/** Applies the link before the first render, so the page opens in its final colours. */
+export function hydrateFromUrl(): void {
+  useConfigStore.getState().replace(decodeConfig(window.location.search))
+  useConfigStore.getState().setLang(detectLang())
+}
+
 /**
  * Makes the address bar the source of truth for the configuration:
  * hydrates the store from the query string, mirrors every change back with
@@ -30,8 +39,7 @@ function persistLang(lang: Lang): void {
  */
 export function startUrlSync(): () => void {
   const store = useConfigStore
-  store.getState().replace(decodeConfig(window.location.search))
-  store.getState().setLang(detectLang())
+  hydrateFromUrl()
 
   const unsubscribe = store.subscribe((state, previous) => {
     if (state.lang !== previous.lang) persistLang(state.lang)

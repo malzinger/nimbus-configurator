@@ -7,35 +7,32 @@ export function EngravingField() {
   const engraving = useConfigStore((state) => state.config.engraving)
   const update = useConfigStore((state) => state.update)
   const { t, lang } = useT()
-  const active = engraving.trim().length > 0
 
   return (
-    <section className="group">
-      <header className="group__head">
-        <h2 className="group__title">
-          <label htmlFor="engraving">{t('section.engraving')}</label>
-        </h2>
-        <span className="group__value">
-          {active ? `+${formatPrice(ENGRAVING_PRICE, lang)}` : t('summary.optional')}
-        </span>
-      </header>
-      <div className="field">
+    <div className="engraving">
+      <label className="engraving__label" htmlFor="engraving">
+        {t('engraving.label')}
+      </label>
+      <div className="engraving__field">
         <input
           id="engraving"
-          className="field__input"
           type="text"
           value={engraving}
           maxLength={ENGRAVING_MAX_LENGTH}
           placeholder={t('engraving.placeholder')}
+          aria-describedby="engraving-hint"
           autoComplete="off"
           spellCheck={false}
+          enterKeyHint="done"
           onChange={(event) => update({ engraving: event.target.value })}
         />
-        <span className="field__count" aria-hidden="true">
+        <span aria-hidden="true">
           {engraving.length}/{ENGRAVING_MAX_LENGTH}
         </span>
       </div>
-      <p className="group__hint">{t('engraving.hint')}</p>
-    </section>
+      <p className="engraving__hint" id="engraving-hint">
+        {t('engraving.hint')} +{formatPrice(ENGRAVING_PRICE, lang)}
+      </p>
+    </div>
   )
 }

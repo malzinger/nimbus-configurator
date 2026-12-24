@@ -58,7 +58,7 @@ export function ArDialog() {
     void toDataURL(shareUrl, {
       margin: 1,
       width: 240,
-      color: { dark: '#17171a', light: '#ffffff' },
+      color: { dark: '#12151a', light: '#ffffff' },
     }).then((dataUrl) => {
       if (live) setQr(dataUrl)
     })
@@ -74,11 +74,11 @@ export function ArDialog() {
       return
     }
     if (capability === 'quicklook') {
-      const product = useSceneStore.getState().product
+      const { product, layers } = useSceneStore.getState()
       if (!product) return
       setBusy(true)
       try {
-        openQuickLook(await exportUsdz(product))
+        openQuickLook(await exportUsdz(product, layers))
       } catch (err) {
         useArStore.getState().setError(err instanceof Error ? err.message : String(err))
       } finally {
@@ -116,7 +116,7 @@ export function ArDialog() {
           <p>{t('ar.ready')}</p>
           <button
             type="button"
-            className="btn btn--primary"
+            className="button button--solid"
             onClick={() => void start()}
             disabled={busy}
           >

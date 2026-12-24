@@ -3,21 +3,21 @@
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 28px;
+  top: 72px;
   z-index: 50;
-  max-width: min(92vw, 520px);
-  padding: 10px 16px;
-  border-radius: 999px;
+  max-width: min(92vw, 480px);
+  padding: 12px 18px;
+  border-radius: 10px;
   background: var(--ink);
-  color: var(--bg);
-  font-size: 13px;
+  color: color-mix(in srgb, var(--light) 45%, white);
+  font-size: 14px;
   text-align: center;
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, 12px);
+  transform: translate(-50%, -10px);
   transition:
     opacity 0.2s ease,
-    transform 0.2s ease;
+    transform 0.35s var(--ease);
 }
 
 .toast.is-visible {
@@ -31,63 +31,66 @@
   width: min(92vw, 420px);
   padding: 28px;
   border: 0;
-  border-radius: 20px;
-  background: var(--surface);
+  border-radius: 16px;
+  background: var(--sheet);
   color: var(--ink);
-  box-shadow: 0 24px 60px -20px rgb(23 23 26 / 0.4);
+  box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.dialog[open] {
+  animation: open-up 0.35s var(--ease);
 }
 
 .dialog::backdrop {
-  background: rgb(23 23 26 / 0.45);
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
 }
 
 .dialog h2 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  letter-spacing: -0.01em;
+  margin: 0 40px 8px 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .dialog p {
   margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-2);
+  color: var(--ink-soft);
 }
 
 .dialog__close {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 34px;
-  height: 34px;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
   border: 0;
-  border-radius: 50%;
-  background: var(--surface-2);
-  font-size: 20px;
+  border-radius: 10px;
+  background: none;
+  font-size: 24px;
   line-height: 1;
 }
 
 .dialog__qr {
   display: block;
-  margin: 6px auto 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  margin: 6px auto 16px;
+  border-radius: 10px;
 }
 
 .dialog__meta {
-  font-size: 12px;
-  color: var(--ink-3);
+  font-size: 13px;
 }
 
 .dialog__url {
   display: block;
-  font-size: 11px;
+  font-family: inherit;
+  font-size: 12px;
   word-break: break-all;
-  color: var(--ink-3);
+  color: var(--ink-soft);
 }
 
 .dialog__error {
-  color: var(--danger);
+  font-weight: 600;
 }
 
 /* ---------- AR overlay (WebXR dom-overlay) ---------- */
@@ -95,6 +98,7 @@
 .ar-overlay {
   position: fixed;
   inset: 0;
+  z-index: 60;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -110,11 +114,11 @@
 
 .ar-overlay__hint {
   margin: 0;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgb(23 23 26 / 0.7);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgb(18 21 26 / 0.78);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .ar-overlay__actions {
@@ -124,18 +128,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swatch,
-  .choice,
-  .btn,
   .toast {
-    transition: none;
+    transition: opacity 0.2s ease;
   }
-}
 
-/* Mobile-only visibility rules live last so they win over component defaults. */
-@media (max-width: 900px) {
-  .stage__hint,
-  .brand__sub {
-    display: none;
+  .dialog[open] {
+    animation: none;
   }
 }
