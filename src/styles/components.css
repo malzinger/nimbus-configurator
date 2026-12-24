@@ -659,3 +659,63 @@
     gap: 0;
   }
 }
+
+/* Wide but low, as in the frame of an embedding page: two rows instead of four,
+   so the height goes to the product. */
+@media (min-width: 620px) and (max-width: 860px) {
+  .dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .dock__main {
+    display: contents;
+  }
+
+  .dock__options {
+    grid-column: 1 / -1;
+  }
+
+  .dock__tools {
+    position: absolute;
+    bottom: 100%;
+    left: 18px;
+  }
+
+  .tabs {
+    grid-row: 2;
+    padding: 0 9px;
+  }
+
+  .tab {
+    flex: none;
+    padding: 0 9px;
+  }
+
+  .tabs::after {
+    width: calc(var(--marker-w) - 18px);
+    transform: translateX(calc(var(--marker-x) + 9px));
+  }
+
+  .checkout {
+    grid-row: 2;
+    padding: 0 18px 0 0;
+  }
+
+  .checkout__total {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .checkout__details {
+    right: 18px;
+    left: auto;
+    transform-origin: 85% 100%;
+  }
+
+  .button--solid {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+}
